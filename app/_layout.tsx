@@ -1,29 +1,10 @@
-import { DarkTheme, DefaultTheme, ThemeProvider } from '@react-navigation/native';
-import { useFonts } from 'expo-font';
-import { Stack } from 'expo-router';
-import { StatusBar } from 'expo-status-bar';
-import 'react-native-reanimated';
-
-import { useColorScheme } from '@/hooks/useColorScheme';
+import { Tabs } from "expo-router";
+import { FontAwesome } from "@expo/vector-icons";
 
 export default function RootLayout() {
-  const colorScheme = useColorScheme();
-  const [loaded] = useFonts({
-    SpaceMono: require('../assets/fonts/SpaceMono-Regular.ttf'),
-  });
-
-  if (!loaded) {
-    // Async font loading only occurs in development.
-    return null;
-  }
-
-  return (
-    <ThemeProvider value={colorScheme === 'dark' ? DarkTheme : DefaultTheme}>
-      <Stack>
-        <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
-        <Stack.Screen name="+not-found" />
-      </Stack>
-      <StatusBar style="auto" />
-    </ThemeProvider>
-  );
+  return <Tabs>
+    <Tabs.Screen name="index" options={{ title: "Receitas", tabBarIcon: () => <FontAwesome name="home" size={24} color="black" /> }} />
+    <Tabs.Screen name="cadastro" options={{ title: "Cadastro", tabBarIcon: () => <FontAwesome name="plus" size={24} color="black" /> }} />
+    <Tabs.Screen name="listdet" options={{ headerShown: false, tabBarIcon: () => <FontAwesome name="list" size={24} color="black" /> }} />
+  </Tabs>;
 }
